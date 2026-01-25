@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: regcred
+  namespace: frontend
+type: kubernetes.io/dockerconfigjson
+data:
+  .dockerconfigjson: eyJhdXRocyI6eyJodHRwczovL2luZGV4LmRvY2tlci5pby92MS8iOnsidXNlcm5hbWUiOiJwYXRyaWNrNjk5IiwicGFzc3dvcmQiOiJEb2NrZXJodWJsb2dpbkAxIiwiYXV0aCI6ImNHRjBjbWxqYXpZNU9UcEViMk5yWlhKb2RXSnNiMmRwYmtBeCJ9fX0=

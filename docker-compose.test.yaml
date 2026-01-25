@@ -1,0 +1,66 @@
+services:
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+    volumes:
+      - "./healthchecks:/healthchecks"
+    healthcheck:
+      test: /healthchecks/redis.sh
+      interval: "5s"
+    networks:
+      - my-network
+
+  db:
+    image : postgres:15-alpine
+    container_name: db
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+    healthcheck:
+      test: /healthchecks/postgres.sh
+      interval: "5s"
+    networks:
+      - my-network
+    volumes:
+       - posgress-data:/var/lib/postgresql/data
+       - "./healthchecks:/healthchecks"
+
+  frontend:
+    image: vote:1.0.0
+    container_name: python_frontend
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:5000" 
+    networks:
+      - my-network
+
+  frontend-result:
+    image: vote_display:1.0.1
+    container_name: python_frontend_result
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    networks:
+      - my-network
+
+  backend-worker:
+    image: dt_worker:0.1
+    container_name: dotnet_backend_worker
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    networks:
+      - my-network
+
+networks:
+  my-network:
+    driver: bridge
+volumes:
+  posgress-data:

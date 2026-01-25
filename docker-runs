@@ -1,0 +1,8 @@
+docker run --hostname=0796a2777519 --env=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin --env=REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/8.4.0.tar.gz --env=REDIS_DOWNLOAD_SHA=b947d9015622669b5bee8ec954f658b3278d42dbefae23a92d9b7704bfe143f9 --volume=/data --network=bridge --workdir=/data -p 6379:6379 --restart=no --runtime=runc -d redis:alpine
+
+
+docker network create mynet
+docker run --network mynet --name redis -p 6379:6379 -d redis:alpine
+docker run --network mynet --name py_frontend -p 8000:5000 -d vote:1.0.0
+docker run --network mynet --name js_backend -p 8080:80 -d vote_display:1.0.1
+docker run --network mynet --name db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 5432:5432 -d postgres:15-alpine
